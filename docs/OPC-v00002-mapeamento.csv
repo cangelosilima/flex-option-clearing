@@ -1,0 +1,63 @@
+﻿Ordinal;Propriedade C#;Campo B3;Formato;Obrigatoriedade;Regra/Conteúdo
+1;SystemId;ID do Sistema;X(10);Obrigatório;OPC 00002
+2;LineType;ID Tipo de Linha;9(1);Obrigatório;1
+3;IndicatorType;Tipo Indicador;9(1);Obrigatório;"1=Ações Internacionais; 2=Índices Internacionais; 3=Commodities; 6=VCP"
+4;PartyAccount;Parte (Conta);9(8);Obrigatório;Código Cetip da parte
+5;PartyPosition;Posição da Parte;X(1);Obrigatório;"1=Titular; 2=Lançador"
+6;PartyClientTaxId;CPF/CNPJ Cliente Parte;X(14);Condicional;Obrigatório para conta cliente 1 ou 2
+7;CounterpartyAccount;Contraparte (Conta);9(8);Obrigatório;Código Cetip da contraparte
+8;CounterpartyClientTaxId;CPF/CNPJ Cliente Contraparte;X(14);Condicional;Obrigatório para conta cliente 1 ou 2
+9;OptionType;Tipo de Opção;X(1);Obrigatório;"C=Call; P=Put"
+10;StartDate;Data de Início;9(8);Obrigatório;AAAAMMDD
+11;MaturityDate;Data de Vencimento;9(8);Obrigatório;AAAAMMDD
+12;UnderlyingAsset;Ativo Subjacente;X(10);Obrigatório/condicional;Domínio público diário da B3
+13;Quantity;Quantidade;9(14)v9(8);Obrigatório;Maior que zero
+14;Strike;Strike;9(10)v9(8);Obrigatório;Preço/taxa de exercício
+15;ParameterValueType;Strike/Limitador/Barreiras em valor ou percentual?;9(1);Obrigatório;"1=Valor; 2=Percentual"
+16;PercentageReferenceDate;Data de referência valores em %;9(8);Condicional;Obrigatória quando campo 15=2
+17;ExerciseType;Tipo de Exercício;9(1);Obrigatório/condicional;Domínio por classe
+18;QuotationType;Tipo de Cotação;X(1);Obrigatório/condicional;"1=Fechamento; 2=Média; 3=Máxima; 4=Mínima; 5=Ajuste"
+19;ParametersInBrl;Strike/Limitador/Barreiras em reais;X(1);Condicional;S ou vazio
+20;UnderlyingFixingDate;Data de fixing do ativo subjacente;9(8);Condicional;AAAAMMDD
+21;UnderlyingCurrencyFixingDate;Data de fixing da moeda do ativo subjacente;9(8);Condicional;AAAAMMDD
+22;QuantoOption;Opção Quanto;X(1);Opcional;S ou vazio
+23;QuantoQuotation;Cotação para Opção Quanto;9(10)v9(8);Condicional;Obrigatória se campo 22=S
+24;ParticipantControlNumber;Meu número;9(10);Obrigatório;Controle do participante
+25;OperationCombination;Combinação de operações;X(20);Opcional;Informativo
+26;BaseValue;Valor Base;9(14)v9(2);Obrigatório;Maior que zero
+27;UnitPremium;Prêmio Unitário;9(10)v9(8);Opcional;Em reais
+28;TotalPremium;Valor Financeiro Total do Prêmio;9(10)v9(2);Opcional;Em reais
+29;PremiumSettlementMode;Modalidade de liquidação do Prêmio;9(1);Condicional;"1=Sem modalidade; 2=Bruta; 3=Bilateral"
+30;PremiumSettlementAccount;Conta liquidante do prêmio;9(8);Opcional;Conta ativa
+31;PremiumForeignCurrency;Prêmio em Moeda Estrangeira;X(1);Opcional;S ou vazio
+32;PremiumCurrencyFixingDate;Data de Fixing da Moeda do Prêmio;9(8);Condicional;AAAAMMDD
+33;PremiumSettlementDate;Data de liquidação do prêmio;9(8);Condicional;AAAAMMDD
+34;Limiter;Limitador;9(14)v9(8);Opcional;"Call > strike; Put < strike e > 0"
+35;BarrierObservationPeriodicity;Periodicidade de verificação das barreiras;9(1);Condicional;Domínio por classe
+36;KnockInBarrier;Barreira de KI;9(14)v9(8);Opcional;Maior que zero
+37;KnockInDirection;Direção barreira de KI;9(1);Condicional;"1=Alta; 2=Baixa"
+38;KnockInQuotationType;Tipo de cotação para verificação da barreira de KI;9(1);Condicional;Domínio por classe
+39;KnockOutBarrier;Barreira de KO;9(14)v9(8);Opcional;Maior que zero
+40;KnockOutDirection;Direção barreira de KO;9(1);Condicional;"1=Alta; 2=Baixa"
+41;KnockOutQuotationType;Tipo de cotação para verificação da barreira de KO;9(1);Condicional;Domínio por classe
+42;KnockOutRebateSettlement;Liquidação do rebate de KO;9(1);Condicional;"1=No ato; 2=No vencimento; vazio"
+43;UnitRebate;Rebate unitário;9(10)v9(8);Condicional;Obrigatório quando houver KI ou KO
+44;HolderCommissionBrl;Comissão paga pelo titular em R$;9(11)v9(2);Opcional;0 a 1.000.000.000
+45;WriterCommissionBrl;Comissão paga pelo lançador em R$;9(11)v9(2);Opcional;0 a 1.000.000.000
+46;IntermediaryAccount;Conta intermediador;9(8);Condicional;Conta de intermediação
+47;CorporateActionsProtection;Proteção contra Proventos;9(1);Obrigatório/condicional;"2=Sim ajustado pelas partes; 3=Não"
+48;AsianAverage;Média Asiática;9(1);Opcional;1=Aritmética simples, informar datas
+49;VerificationDateCount;Quantidade de Datas de Verificação;9(4);Condicional;Usada para média asiática
+50;UnderlyingFixingInitialDate;Data de Fixing do Ativo Subjacente - Inicial;9(8);Condicional;AAAAMMDD
+51;UnderlyingFixingFinalDate;Data de Fixing do Ativo Subjacente - Final;9(8);Condicional;AAAAMMDD
+52;VcpUnderlyingAsset;Ativo Subjacente VCP;9(n);Condicional;Domínio público diário
+53;VcpQuotationType;Tipo de Cotação VCP;9(n);Condicional;Domínio público diário
+54;VcpInformationSource;Fonte de Informação VCP;9(n);Condicional;Domínio público diário
+55;VcpAssetCodeAtSource;Código do Ativo VCP na Fonte de Informação;9(n);Condicional;Domínio público diário
+56;VcpAssetCurrency;Moeda do Ativo VCP;9(n);Condicional;Domínio público diário
+57;VcpAssetCurrencyQuotationType;Tipo de Cotação (Moeda do Ativo VCP);9(n);Condicional;Domínio público diário
+58;VcpAssetCurrencyInformationSource;Fonte de Informação (Moeda do Ativo VCP);9(n);Condicional;Domínio público diário
+59;AdditionalInformation;Informações Complementares;X(300);Opcional;Texto
+60;InitialUnderlyingQuotationBrl;Cotação Inicial do Ativo (em reais);9(10)v9(8);Condicional;Em reais
+61;StrategyCode;Código da Estratégia;X(11);Opcional;Código da estratégia
+62;ProportionalParameters;Parâmetros Proporção / Trigger Proporção;X(1);Opcional;S=Sim

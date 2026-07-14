@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/B3.Opc/B3.Opc.csproj" />
+  <Project Path="tests/B3.Opc.Tests/B3.Opc.Tests.csproj" />
+</Solution>
